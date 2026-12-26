@@ -1,0 +1,17 @@
+# Python & local environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+
+# Runtime databases & generated audio outputs
+*.db
+*.db-wal
+*.db-shm
+*.wav
+*.mp3
+*.m4a
+
+# macOS
+.DS_Store

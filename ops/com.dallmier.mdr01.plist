@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>CENTER_FREQ_HZ</key>
+		<string>915000000</string>
+		<key>DB_PATH</key>
+		<string>/Users/kenneth/mdr01-chaos-receiver/ash_archive_stratum.db</string>
+		<key>GAIN_DB</key>
+		<string>20.7</string>
+		<key>MODE</key>
+		<string>LIVE</string>
+		<key>PYTHONUNBUFFERED</key>
+		<string>1</string>
+		<key>SAMPLES_PER_FRAME</key>
+		<string>24576</string>
+		<key>SAMPLE_RATE_HZ</key>
+		<string>2048000</string>
+	</dict>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>com.dallmier.mdr01</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/Users/kenneth/mdr01-chaos-receiver/.venv/bin/uvicorn</string>
+		<string>core.gateway.app:create_app</string>
+		<string>--factory</string>
+		<string>--host</string>
+		<string>127.0.0.1</string>
+		<string>--port</string>
+		<string>8780</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/tmp/mdr01_gateway.err.log</string>
+	<key>StandardOutPath</key>
+	<string>/tmp/mdr01_gateway.out.log</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/kenneth/mdr01-chaos-receiver</string>
+</dict>
+</plist>

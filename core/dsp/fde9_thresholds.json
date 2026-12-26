@@ -1,0 +1,15 @@
+{
+  "kurtosis_extreme": 10.0,
+  "clipping_ratio_saturated": 0.02,
+  "snr_db_strong": 18.0,
+  "snr_db_weak": 13.5,
+  "phase_coherence_lock": 0.75,
+  "phase_coherence_wideband_max": 0.25,
+  "phase_coherence_quasi_min": 0.04,
+  "spectral_ent_narrow": 0.55,
+  "spectral_ent_collision": 0.65,
+  "spectral_ent_multipath": 0.75,
+  "spectral_ent_wideband": 0.85,
+  "mean_power_db_wideband": -15.0,
+  "min_collision_peaks": 2
+}
