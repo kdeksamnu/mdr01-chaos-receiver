@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdr01-chaos-receiver"
+version = "0.1.0"
+description = "MDR-01 RF DSP FDE9/LK9 receiver and Lex I WAL ledger."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.setuptools]
+packages = ["core"]
+
+[tool.pytest.ini_options]
+testpaths = ["core/tests"]
+pythonpath = ["."]
+addopts = "-q"
