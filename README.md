@@ -47,7 +47,8 @@ MODE=SYNTHETIC uvicorn core.gateway.app:create_app --factory --host 127.0.0.1 --
 
 ## Verified Results & Honest Limits
 
-- **Test suite:** `23 passed in 0.73s` (all 9 states, Lex I trigger aborts, Merkle chain integrity, tamper detection, anomaly bursts, zero-buffer dropouts, DC leakage check, `.wav` & `.mp3` cleanup).
+- **Test suite:** `23 passed` (all 9 states, Lex I trigger aborts, Merkle chain integrity, tamper detection, anomaly bursts, zero-buffer dropouts, DC leakage check, `.wav` & `.mp3` cleanup). `MODE=LIVE` (physical RTL-SDR V4 hardware) is **not verified in CI** (`MODE=SYNTHETIC` only).
+- **Ledger threat model:** SQLite `WAL` (`synchronous=FULL`) + `BEFORE UPDATE`/`DELETE` triggers enforce immutability at the **application/SQL layer**; detecting filesystem-level tail truncation requires anchoring the head hash externally.
 - **Audio restoration demo (`demo_dirty.wav` → `demo_clean.wav`):** `-16.96 dBFS → -28.92 dBFS` (`-12 dB`), `60.1 Hz` hum notched, `3/3` clicks interpolated (`27` samples), `0.38s` dead air trimmed.
 - **Known limits:** Classical notch/spectral filters handle hum, clicks, hiss, and silence — not overlapping human voices or heavy reverb (which require ML source separation). On short speech clips, pass `--no-notch` so vocal harmonics aren't treated as steady hum.
 - **macOS note:** `ffmpeg` enforces a 60s timeout to fail clearly on iCloud-evicted (`dataless`) files.
